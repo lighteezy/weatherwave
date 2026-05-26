@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherWave</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <header>
+    <h1>WeatherWave</h1>
+    <p>Check weather in any city</p>
+  </header>
+
+  <!-- Search bar -->
+  <div class="search-row">
+    <input type="text" id="city-input" placeholder="Enter city name…" autocomplete="off" />
+    <button class="btn" onclick="searchWeather()">Search</button>
+  </div>
+
+  <!-- Error message box-->
+  <div id="error-msg"></div>
+
+  <!-- Loading spinner-->
+  <div id="loading">
+    <div class="spinner"></div>
+    <p>Fetching weather…</p>
+  </div>
+
+  <!-- Current weather card-->
+  <div id="current-weather">
+    <div class="current-top">
+      <div>
+        <div class="city-name" id="cw-city">—</div>
+        <div class="city-coords" id="cw-coords"></div>
+      </div>
+      <div class="temp-display">
+        <div class="temp-big" id="cw-temp">—</div>
+        <div class="weather-desc" id="cw-desc">—</div>
+      </div>
+    </div>
+
+    <!-- Detail stats grid -->
+    <div class="current-details">
+      <div class="detail-item">
+        <div class="detail-label">Feels Like</div>
+        <div class="detail-value" id="cw-feels">—</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Humidity</div>
+        <div class="detail-value" id="cw-humidity">—</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Wind</div>
+        <div class="detail-value" id="cw-wind">—</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Precipitation</div>
+        <div class="detail-value" id="cw-precip">—</div>
+      </div>
+    </div>
+
+    <!-- Save to favorites button -->
+    <div class="save-btn-row">
+      <button class="btn" onclick="saveFavorite()">Save to Favorites</button>
+    </div>
+  </div>
+
+  <!-- 5-Day Forecast section -->
+  <div id="forecast">
+    <h2>5-Day Forecast</h2>
+    <div class="forecast-grid" id="forecast-grid"></div>
+  </div>
+
+  <!-- Saved favorites section -->
+  <div id="favorites-section">
+    <h2>Saved Cities</h2>
+    <div class="fav-list" id="fav-list"></div>
+  </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="app.js"></script>
+</body>
+</html>
